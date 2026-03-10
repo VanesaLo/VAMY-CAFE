@@ -1,0 +1,542 @@
+﻿/* Variables de color y estilo global */
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-soft: #e9f2ef;
+  --ink: #173037;
+  --muted: #4f6a66;
+  --brand: #0b7a75;
+  --brand-dark: #095c58;
+  --accent: #c58a46;
+  --line: #d6e4df;
+  --shadow: 0 16px 38px rgba(16, 36, 33, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f8fbfa 0%, var(--bg) 45%, #f6f6f1 100%);
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+/* Encabezado fijo con efecto de vidrio */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba(248, 251, 250, 0.9);
+  border-bottom: 1px solid rgba(11, 122, 117, 0.12);
+}
+
+/* Marca del sitio: logo + nombre */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+}
+
+/* Logo del sitio, con fondo de color y texto blanco */
+.brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), #21a39d);
+  font-size: 0.88rem;
+}
+
+/* Nombre del sitio, con fuente personalizada y espaciado entre letras */
+.brand-text {
+  font-family: 'Manrope', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* Contenedor del nav, con espacio entre elementos y alineación centrada */
+.nav-wrap {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: 180ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--brand-dark);
+  background: rgba(11, 122, 117, 0.13);
+}
+
+/* Seccion hero con composicion principal */
+  .hero {
+  position: relative;
+  overflow: clip;
+  padding: 4.5rem 0 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.6rem;
+  align-items: center;
+}
+
+/* Texto pequeño encima del título principal, con estilo de mayúsculas, espaciado entre letras y color de marca */
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--brand-dark);
+  font-weight: 700;
+  margin: 0 0 0.65rem;
+}
+
+.hero h1,
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Manrope', serif;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  max-width: 13ch;
+}
+
+.hero-copy p {
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.hero-media {
+  margin: 0;
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
+  padding: 0.8rem;
+}
+
+.hero-media img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Formas decorativas de fondo en la sección hero, con efecto de desenfoque y degradado radial */
+.hero-shape {
+  position: absolute;
+  border-radius: 999px;
+  z-index: -1;
+  filter: blur(4px);
+}
+
+.hero-shape-a {
+  width: 18rem;
+  height: 18rem;
+  left: -5rem;
+  top: 1rem;
+  background: radial-gradient(circle, rgba(34, 163, 155, 0.28) 0%, rgba(34, 163, 155, 0) 70%);
+}
+
+.hero-shape-b {
+  width: 21rem;
+  height: 21rem;
+  right: -6rem;
+  bottom: -6rem;
+  background: radial-gradient(circle, rgba(197, 138, 70, 0.22) 0%, rgba(197, 138, 70, 0) 72%);
+}
+
+/* Botones reutilizables del sitio */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 0.74rem 1.2rem;
+  transition: 180ms ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(10, 88, 84, 0.23);
+}
+
+.btn-secondary {
+  color: var(--brand-dark);
+  background: rgba(11, 122, 117, 0.13);
+}
+
+.btn-secondary:hover {
+  background: rgba(11, 122, 117, 0.2);
+}
+
+/* Secciones del sitio, con padding vertical y fondo alterno para secciones destacadas */
+.section {
+  padding: 3.6rem 0;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, #eef4f1, #f4f8f6);
+}
+
+.section-heading {
+  margin-bottom: 1.4rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+/* Tarjetas de contenido reutilizables, con borde, fondo de superficie, borde redondeado y sombra */
+.card,
+.feature,
+.value,
+.contact-card,
+.post {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.card,
+.feature,
+.value,
+.contact-card,
+.post {
+  padding: 1.2rem;
+}
+
+/* Grid para tarjetas destacadas */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Grids de contenido reutilizables */
+.feature-grid,
+.value-grid,
+.stats-grid,
+.service-grid,
+.blog-grid,
+.contact-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.feature-grid,
+.value-grid,
+.stats-grid,
+.service-grid,
+.blog-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* Composición decorativa para la sección de valores, con forma circular y degradado radial */
+.value {
+  position: relative;
+  overflow: hidden;
+}
+
+.value::after {
+  content: '';
+  position: absolute;
+  width: 6.5rem;
+  height: 6.5rem;
+  right: -1.5rem;
+  top: -1.5rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(11, 122, 117, 0.13) 0%, transparent 70%);
+}
+
+/* Composición de imagen y texto para secciones destacadas, con imagen a un lado y texto al otro, y formas decorativas de fondo */
+.split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.split figure {
+  margin: 0;
+}
+
+.split figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 300px;
+}
+
+/* Lista de etiquetas o categorías, con estilo de píldora y fondo de color suave */
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.pill-list span {
+  border-radius: 999px;
+  background: rgba(11, 122, 117, 0.13);
+  color: var(--brand-dark);
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+/* Estilos para títulos y listas dentro de tarjetas y posts */
+.service-grid article h3,
+.post h3,
+.value h3,
+.feature h3,
+.card h3,
+.contact-card h3 {
+  margin-top: 0;
+}
+
+.service-grid article ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.service-grid article li + li {
+  margin-top: 0.4rem;
+}
+
+/* Composición de imagen y texto para entradas de blog, con imagen arriba y texto abajo, y alineación de altura para tarjetas */
+.blog-grid {
+  align-items: stretch;
+}
+
+.post img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  margin-bottom: 0.8rem;
+}
+
+.post time {
+  display: inline-block;
+  color: var(--brand-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 0.55rem;
+}
+
+/* Layout de contacto: formulario + datos */
+  .contact-grid {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: start;
+}
+
+/* Estilos para formularios de contacto, con campos de entrada, textarea y select, y etiquetas asociadas */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.68rem 0.72rem;
+  border-radius: 0.7rem;
+  border: 1px solid #bed2cc;
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid rgba(11, 122, 117, 0.28);
+  border-color: var(--brand);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Pie de página con fondo oscuro, texto claro y disposición en grid para secciones de información */
+.site-footer {
+  margin-top: 3rem;
+  background: #102621;
+  color: #ebf2ef;
+  padding: 2rem 0;
+}
+
+.site-footer p,
+.site-footer h4,
+.site-footer h3 {
+  margin-top: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise 0.75s ease forwards;
+}
+
+/* Clases de retraso para animaciones secuenciales */
+.delay-1 {
+  animation-delay: 0.14s;
+}
+
+.delay-2 {
+  animation-delay: 0.28s;
+}
+
+.delay-3 {
+  animation-delay: 0.42s;
+}
+
+/* Animación de aparición con movimiento ascendente y aumento de opacidad */
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustes para tablets */
+@media (max-width: 980px) {
+  .hero-grid,
+  .split,
+  .contact-grid,
+  .cards-grid,
+  .feature-grid,
+  .value-grid,
+  .stats-grid,
+  .service-grid,
+  .blog-grid,
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Layout de contacto: formulario + datos */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+  }
+}
+
+/* Ajustes para moviles */
+@media (max-width: 700px) {
+  .nav-wrap {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.7rem 0;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* Seccion hero con composicion principal */
+  .hero {
+    padding-top: 3.2rem;
+  }
+
+  .hero-grid,
+  .split,
+  .cards-grid,
+  .feature-grid,
+  .value-grid,
+  .stats-grid,
+  .service-grid,
+  .blog-grid,
+  .footer-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
